@@ -1,7 +1,7 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sandi) Language Reference Documentation
-> Version: **1.8.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
+> Version: **1.9.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
 SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
 
 ## Table of Contents
@@ -547,7 +547,7 @@ outputLine(d["a"]);
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
 汉语版：
 # SandScript（Sand）语言参考文档
-> 版本：**1.8.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
+> 版本：**1.9.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
 SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入。
 
 ## 目录
