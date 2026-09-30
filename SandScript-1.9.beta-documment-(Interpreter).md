@@ -101,12 +101,12 @@ Code blocks are wrapped with `begin ... end`. **Curly braces `{}` are only for d
 ## 4 Operators & Precedence (low → high)
 | Precedence | Operators | Description |
 |---|---|---|
-| 1 (lowest) | `||` | Logical OR (short‑circuit) |
-| 2 | `&&` | Logical AND (short‑circuit) |
+| 1 (lowest) | `||``or` | Logical OR (short‑circuit) |
+| 2 | `&&``and` | Logical AND (short‑circuit) |
 | 3 | `== != < > <= >=` | Comparison |
 | 4 | `+ -` | Addition / subtraction; `+` also concatenates strings |
 | 5 | `* /` | Multiplication / division; division‑by‑zero throws runtime error |
-| 6 | `! -` | Unary: logical NOT, arithmetic negation |
+| 6 | `! - not` | Unary: logical NOT, arithmetic negation |
 | 7 (highest) | `()` call `[]` index `.` member `++ --` | Postfix operations |
 
 Assignment operators: `= += -= *= /=`. Assignments are **statements, not expressions** and cannot be nested inside expressions.
@@ -644,12 +644,12 @@ var s = "hello\nworld";
 ## 4 运算符与优先级（低→高）
 |优先级|运算符|说明|
 |---|---|---|
-|1（最低）|`||`|逻辑或，短路求值|
-|2|`&&`|逻辑与，短路求值|
+|1（最低）|`||``or`|逻辑或，短路求值|
+|2|`&&``and`|逻辑与，短路求值|
 |3|`== != < > <= >=`|比较|
 |4|`+ -`|加减，`+`支持字符串拼接|
 |5|`* /`|乘除，大数除法，除零抛运行时错误|
-|6|`! -`|一元：逻辑非、负号|
+|6|`! - not`|一元：逻辑非、负号|
 |7（最高）|`()`调用 `[]`下标 `.`成员访问 `++ --`|后缀操作|
 
 赋值运算符：`= += -= *= /=`，**赋值是语句不是表达式，不能嵌套**。
