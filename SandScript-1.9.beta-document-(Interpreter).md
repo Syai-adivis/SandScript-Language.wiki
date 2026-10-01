@@ -354,8 +354,10 @@ end
 | `time_ms()` | Return timestamp in milliseconds |
 | `sleep(ms)` | Suspend execution for given milliseconds |
 | `args()` | CLI argumment (string array) |
+| `len(arrayOrString)` | length |
+| `conc(arr,valOrArr)` | Concat array |
 
-> There are no built‑in array length / push functions now; implement them with user‑defined functions.
+> There are a easter egg function, you can look the sourse.
 
 ## 10 Preprocessor Directives (lines starting with `#`)
 Preprocessing runs **before lexing / parsing**. It handles text‑level macro substitution, file inclusion, conditional compilation and private‑member renaming.
@@ -896,6 +898,10 @@ end
 |`time_ms()`|毫秒级时间戳|
 |`sleep(ms)`|休眠指定毫秒数|
 |`args()`|命令行参数|
+| `len(arrayOrString)` | 序列长度 |
+| `conc(arr,valOrArr)` | 拼接数组 |
+
+> 有一个彩蛋函数，去看源代码吧！
 
 > 目前没有内置数组push、length，需要自己封装函数实现。
 
