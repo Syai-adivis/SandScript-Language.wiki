@@ -357,7 +357,7 @@ end
 | `len(arrayOrString)` | length |
 | `conc(arr,valOrArr)` | Concat array |
 
-> There are a easter egg function, you can look the sourse.
+> There are an easter egg function, you can look at the sourse.
 
 ## 10 Preprocessor Directives (lines starting with `#`)
 Preprocessing runs **before lexing / parsing**. It handles text‑level macro substitution, file inclusion, conditional compilation and private‑member renaming.
