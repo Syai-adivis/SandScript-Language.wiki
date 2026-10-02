@@ -1,8 +1,8 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sand) Language Reference Documentation
-> Version: **1.9.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
-SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
+> Version: **2.2.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
+SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
 
 ## Table of Contents
 1. [Getting Started](#1-getting-started)
@@ -22,8 +22,8 @@ SandScript is a dynamically‑typed interpreted scripting language implemented i
 ## 1 Getting Started
 ### Command‑line usage
 ```bash
-# Run a script
-Sandi test.sand
+# Run a script [and set biggest divide presition,default presition is 50]
+Sandi [--set_BD_DEV_PRECITION 50] test.sand
 
 # Show grammar help
 Sandi --help
@@ -60,7 +60,7 @@ output(123); // trailing comment
 ### Keywords
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end lambda switch case default
+output input range from import class static new super begin end lambda switch case default namespace
 ```
 
 ### String literals
@@ -434,7 +434,16 @@ Pseudo‑private variable renaming inside class blocks.
 
 > Preprocessor performs raw text substitution; it does **not** validate syntax.
 
-## 11 Full BNF Grammar
+## 11 namespace
+```
+namespace ident begin
+    statement*
+end
+```
+call:
+`namespace.member`
+
+## 12 Full BNF Grammar
 ```ebnf
 program        ::= { stmt } ;
 
@@ -455,8 +464,10 @@ stmt           ::= if_stmt
                  | index_assign_stmt
                  | member_assign_stmt
                  | switch_stmt
+                 | namespace_stmt
                  | expr_stmt ;
 
+namespace_stmt ::= "namespace" IDENT "begin" { stmt } "end" ;
 if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
 switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
 switch_branch  ::= case_branch
@@ -538,7 +549,7 @@ non_ascii      ::= #x80 ... #xFFFF ;
 (* Punctuation: ( ) [ ] { } , : ; *)
 ```
 
-## 12 Code Examples
+## 13 Code Examples
 ### Factorial function
 ```sand
 func fact(n)
@@ -597,7 +608,7 @@ d = {"a":100, "b":200};
 outputLine(d["a"]);
 ```
 
-## 13 Runtime Notes & Pitfalls
+## 14 Runtime Notes & Pitfalls
 1. Code blocks must use `begin ... end`. Curly braces `{}` are only for dictionary literals.
 2. Semicolon `;` terminates every statement including bare‑expression statements.
 3. No `true` / `false` literals; use numeric `0` for false and non‑zero for true.
@@ -610,8 +621,8 @@ outputLine(d["a"]);
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
 汉语版：
 # SandScript（Sand）语言参考文档
-> 版本：**1.9.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
-SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入。
+> 版本：**2.2.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
+SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入、命名空间。
 
 ## 目录
 1. [快速开始](#1-快速开始)
@@ -631,8 +642,8 @@ SandScript是一门C++实现的动态解释型脚本语言，支持大数高精�
 ## 1 快速开始
 ### 运行命令行
 ```bash
-# 执行脚本
-Sandi test.sand
+# 执行脚本[，设置除法商最大小数位数，默认50]
+Sandi [set_BD_DIV_PRESITION 50 ]test.sand
 
 # 查看帮助语法
 Sandi --help
@@ -666,7 +677,7 @@ output(123); // 行尾注释
 ### 关键字
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end switch lambda case default
+output input range from import class static new super begin end switch lambda case default namespace
 ```
 
 ### 字符串字面量
@@ -676,7 +687,7 @@ output input range from import class static new super begin end switch lambda ca
 - `\"` 双引号
 其他原样输出。
 ```sand
-var s = "hello\nworld";
+s = "hello\nworld";
 ```
 
 ### 数字字面量
@@ -1032,7 +1043,16 @@ output("release");
 
 > 预处理器只做文本替换，不做语法检查。
 
-## 11 完整BNF语法
+## 11 命名空间
+```
+namespace 名字 begin
+    语句*
+end
+```
+使用：
+`namspace.member`
+
+## 12 完整BNF语法
 ```ebnf
 program        ::= { stmt } ;
 
@@ -1053,8 +1073,10 @@ stmt           ::= if_stmt
                  | index_assign_stmt
                  | member_assign_stmt
                  | switch_stmt
+                 | namespace_stmt
                  | expr_stmt ;
 
+namespace_stmt ::= "namespace" IDENT "begin" { stmt } "end" ;
 if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
 switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
 switch_branch  ::= case_branch
@@ -1136,7 +1158,7 @@ non_ascii      ::= #x80 ... #xFFFF ;
 (* Punctuation: ( ) [ ] { } , : ; *)
 ```
 
-## 12 常见示例代码
+## 13 常见示例代码
 ### 示例1：阶乘函数
 ```sand
 func fact(n)
@@ -1195,7 +1217,7 @@ d = {"a":100, "b":200};
 outputLine(d["a"]);
 ```
 
-## 13 运行时注意事项
+## 14 运行时注意事项
 1. **块必须使用`begin end`，不要使用`{}`**；大括号仅用于字典字面量。
 2. 语句末尾分号`;`不可省略，表达式语句也需要分号。
 3. 布尔没有true/false字面量，`0`假，非0数字为真。
