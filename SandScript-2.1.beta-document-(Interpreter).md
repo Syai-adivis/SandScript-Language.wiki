@@ -60,7 +60,7 @@ output(123); // trailing comment
 ### Keywords
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end
+output input range from import class static new super begin end lambda switch case default
 ```
 
 ### String literals
@@ -165,6 +165,33 @@ begin end
 else
 begin end
 ```
+
+### switch Conditional Statement
+
+```
+switch ([expression]) {
+    case Pattern1: Statements
+    case Pattern2: Statements
+    ......
+}
+```
+
+Supported Data Types for switch
+Numeric type: `number`
+String type: `string`
+
+**Type Identifier**: Matches the type of the expression
+**`if` Guard Condition**: An additional boolean condition. The branch executes only when the condition evaluates to true (the switch match must be satisfied first).
+Example: `case val if n % 2 == 0:`
+
+**`default` Wildcard Pattern**
+It is recommended to always include `default` to handle unknown cases.
+`default` can be placed anywhere, but it is usually put at the end. Any `case` that comes after it will never be matched.
+
+Patterns can be combined with `or` / `and`.
+
+**Restrictions on `case`**:
+Duplicate `case` entries are not allowed.
 
 ### While loop
 ```sand
@@ -410,6 +437,7 @@ Pseudo‑private variable renaming inside class blocks.
 ## 11 Full BNF Grammar
 ```ebnf
 program        ::= { stmt } ;
+
 stmt           ::= if_stmt
                  | while_stmt
                  | for_in_stmt
@@ -426,37 +454,54 @@ stmt           ::= if_stmt
                  | incdec_stmt
                  | index_assign_stmt
                  | member_assign_stmt
+                 | switch_stmt
                  | expr_stmt ;
 
-if_stmt        ::= "if" "(" expr ")" block [ "else" (if_stmt | block) ] ;
+if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
+switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
+switch_branch  ::= case_branch
+                 | default_branch ;
+case_branch    ::= "case" case_pattern [ guard_clause ] ":" stmt ;
+default_branch ::= "default" [ guard_clause? ] ":" stmt ;
+guard_clause   ::= "if" expr ;
+case_pattern   ::= pattern_or ;
+pattern_or     ::= pattern_and { ("or" | "||") pattern_and } ;
+pattern_and    ::= primary { ("and" | "&&") primary } ;
 while_stmt     ::= "while" "(" expr ")" block ;
 for_in_stmt    ::= "for" IDENT "in" expr block ;
+
 func_def_stmt  ::= "func" IDENT "(" param_list ")" block ;
 param_list     ::= [ param ( "," param )* ] ;
 param          ::= IDENT | "..." IDENT ;
+
 class_def_stmt ::= "class" IDENT [ ":" IDENT ] "begin" { class_member } "end" ;
 class_member   ::= [ "static" ] "func" IDENT "(" param_list ")" block ;
+
 import_stmt    ::= "from" STR "import" ";" ;
 return_stmt    ::= "return" expr ";" ;
 break_stmt     ::= "break" ";" ;
 continue_stmt  ::= "continue" ";" ;
 print_stmt     ::= "output" "(" expr ")" ";" ;
 input_stmt     ::= "input" "(" ")" ";" ;
+
 assign_stmt        ::= IDENT "=" expr ";" ;
 compound_assign_stmt ::= lvalue_compound op_compound expr ";" ;
 incdec_stmt        ::= lvalue_incdec ( "++" | "--" ) ";" ;
 index_assign_stmt  ::= IDENT "[" expr "]" "=" expr ";" ;
 member_assign_stmt ::= primary "." IDENT "=" expr ";" ;
+
 expr_stmt      ::= expr ";" ;
+
 block          ::= "begin" { stmt } "end" ;
 
+(* Expression, precedence: low -> high *)
 expr           ::= logic_or ;
 logic_or       ::= logic_and { "||"|"or" logic_and } ;
 logic_and      ::= compare { "&&"|"and" compare } ;
 compare        ::= add { ( "==" | "!=" | "<" | ">" | "<=" | ">=" ) add } ;
 add            ::= mul { ( "+" | "-" ) mul } ;
 mul            ::= unary { ( "*" | "/" ) unary } ;
-unary          ::= ( "-" | "!" | "not") unary | primary ;
+unary          ::= ( "-" | "!"|"not" ) unary | primary ;
 
 primary        ::= NUM
                  | STR
@@ -470,11 +515,27 @@ lambda_expr    ::= "lambda" "(" param_list ")" block ;
 array_lit      ::= "[" [ expr ( "," expr )* ] "]" ;
 dict_lit       ::= "{" [ expr ":" expr ( "," expr ":" expr )* ] "}" ;
 range_call     ::= "range" "(" expr "," expr [ "," expr ] ")" ;
+
 call_or_index  ::= atom { postfix } ;
 atom           ::= IDENT | "new" IDENT "(" [ expr ( "," expr )* ] ")" | "super" ;
-postfix        ::= "(" [ expr ( "," expr )* ] ")"
-                 | "[" expr "]"
-                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ;
+postfix        ::= "(" [ expr ( "," expr )* ] ")"       (* call *)
+                 | "[" expr "]"                        (* index *)
+                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ; (* member / member-call *)
+
+(* Lexer token rules *)
+IDENT          ::= ( letter | "_" ) { letter | digit | "_" | non_ascii } ;
+NUM            ::= digit+ [ "." digit+ ] ;
+STR            ::= '"' { str_char } '"' ;
+str_char       ::= ( any except '"' ) | escape_seq ;
+escape_seq     ::= "\\" ( "n" | "\\" | '"' | any ) ;
+
+letter         ::= "a"..."z" | "A"..."Z" ;
+digit          ::= "0"..."9" ;
+non_ascii      ::= #x80 ... #xFFFF ;
+
+(* Keywords: if,else,while,for,in,func,return,break,continue,output,input,range,from,import,class,static,new,super,begin,end,and,or,not *)
+(* Operators: ++,--,+=,-=,*=,/=,+,-,*,/,==,!=,<,>,<=,>=,&&,||,!,=,.,... *)
+(* Punctuation: ( ) [ ] { } , : ; *)
 ```
 
 ## 12 Code Examples
@@ -605,7 +666,7 @@ output(123); // 行尾注释
 ### 关键字
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end
+output input range from import class static new super begin end switch lambda case default
 ```
 
 ### 字符串字面量
@@ -710,6 +771,29 @@ begin end
 else
 begin end
 ```
+
+### switch条件语句
+```
+switch ([表达式]) {
+    case 模式1:语句
+    case 模式2:语句
+    ......
+}
+```
+
+switch支持的数据类型
+数类型：`number`
+字符串类型：`string`
+
+
+类型标识    匹配表达式的类型
+`if `守卫条件    附加布尔条件，仅当条件为true时执行分支（需先满足`switch`）`    case val n % 2 == 0:`<br>
+`default`通配符模式
+建议总是包含` default` 处理未知情况<br>
+`default `位置可以在任意位置，但通常放在最后，因为位于其后的`case`永远不会被匹配到<br>
+模式之间可用`or/and`连接<br>
+`case` 限制：
+不能有重复的 `case`
 
 ### while循环
 ```sand
@@ -951,6 +1035,7 @@ output("release");
 ## 11 完整BNF语法
 ```ebnf
 program        ::= { stmt } ;
+
 stmt           ::= if_stmt
                  | while_stmt
                  | for_in_stmt
@@ -967,37 +1052,54 @@ stmt           ::= if_stmt
                  | incdec_stmt
                  | index_assign_stmt
                  | member_assign_stmt
+                 | switch_stmt
                  | expr_stmt ;
 
-if_stmt        ::= "if" "(" expr ")" block [ "else" (if_stmt | block) ] ;
+if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
+switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
+switch_branch  ::= case_branch
+                 | default_branch ;
+case_branch    ::= "case" case_pattern [ guard_clause ] ":" stmt ;
+default_branch ::= "default" [ guard_clause? ] ":" stmt ;
+guard_clause   ::= "if" expr ;
+case_pattern   ::= pattern_or ;
+pattern_or     ::= pattern_and { ("or" | "||") pattern_and } ;
+pattern_and    ::= primary { ("and" | "&&") primary } ;
 while_stmt     ::= "while" "(" expr ")" block ;
 for_in_stmt    ::= "for" IDENT "in" expr block ;
+
 func_def_stmt  ::= "func" IDENT "(" param_list ")" block ;
 param_list     ::= [ param ( "," param )* ] ;
 param          ::= IDENT | "..." IDENT ;
+
 class_def_stmt ::= "class" IDENT [ ":" IDENT ] "begin" { class_member } "end" ;
 class_member   ::= [ "static" ] "func" IDENT "(" param_list ")" block ;
+
 import_stmt    ::= "from" STR "import" ";" ;
 return_stmt    ::= "return" expr ";" ;
 break_stmt     ::= "break" ";" ;
 continue_stmt  ::= "continue" ";" ;
 print_stmt     ::= "output" "(" expr ")" ";" ;
 input_stmt     ::= "input" "(" ")" ";" ;
+
 assign_stmt        ::= IDENT "=" expr ";" ;
 compound_assign_stmt ::= lvalue_compound op_compound expr ";" ;
 incdec_stmt        ::= lvalue_incdec ( "++" | "--" ) ";" ;
 index_assign_stmt  ::= IDENT "[" expr "]" "=" expr ";" ;
 member_assign_stmt ::= primary "." IDENT "=" expr ";" ;
+
 expr_stmt      ::= expr ";" ;
+
 block          ::= "begin" { stmt } "end" ;
 
+(* Expression, precedence: low -> high *)
 expr           ::= logic_or ;
 logic_or       ::= logic_and { "||"|"or" logic_and } ;
 logic_and      ::= compare { "&&"|"and" compare } ;
 compare        ::= add { ( "==" | "!=" | "<" | ">" | "<=" | ">=" ) add } ;
 add            ::= mul { ( "+" | "-" ) mul } ;
 mul            ::= unary { ( "*" | "/" ) unary } ;
-unary          ::= ( "-" | "!" |"not") unary | primary ;
+unary          ::= ( "-" | "!"|"not" ) unary | primary ;
 
 primary        ::= NUM
                  | STR
@@ -1011,11 +1113,27 @@ lambda_expr    ::= "lambda" "(" param_list ")" block ;
 array_lit      ::= "[" [ expr ( "," expr )* ] "]" ;
 dict_lit       ::= "{" [ expr ":" expr ( "," expr ":" expr )* ] "}" ;
 range_call     ::= "range" "(" expr "," expr [ "," expr ] ")" ;
+
 call_or_index  ::= atom { postfix } ;
 atom           ::= IDENT | "new" IDENT "(" [ expr ( "," expr )* ] ")" | "super" ;
-postfix        ::= "(" [ expr ( "," expr )* ] ")"
-                 | "[" expr "]"
-                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ;
+postfix        ::= "(" [ expr ( "," expr )* ] ")"       (* call *)
+                 | "[" expr "]"                        (* index *)
+                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ; (* member / member-call *)
+
+(* Lexer token rules *)
+IDENT          ::= ( letter | "_" ) { letter | digit | "_" | non_ascii } ;
+NUM            ::= digit+ [ "." digit+ ] ;
+STR            ::= '"' { str_char } '"' ;
+str_char       ::= ( any except '"' ) | escape_seq ;
+escape_seq     ::= "\\" ( "n" | "\\" | '"' | any ) ;
+
+letter         ::= "a"..."z" | "A"..."Z" ;
+digit          ::= "0"..."9" ;
+non_ascii      ::= #x80 ... #xFFFF ;
+
+(* Keywords: if,else,while,for,in,func,return,break,continue,output,input,range,from,import,class,static,new,super,begin,end,and,or,not *)
+(* Operators: ++,--,+=,-=,*=,/=,+,-,*,/,==,!=,<,>,<=,>=,&&,||,!,=,.,... *)
+(* Punctuation: ( ) [ ] { } , : ; *)
 ```
 
 ## 12 常见示例代码
