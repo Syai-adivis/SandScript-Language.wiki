@@ -1,7 +1,7 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sand) Language Reference Documentation
-> Version: **2.2.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
+> Version: **2.3.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
 SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
 
 ## Table of Contents
@@ -60,7 +60,7 @@ output(123); // trailing comment
 ### Keywords
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end lambda switch case default namespace
+output input range from import class static new super begin end lambda switch case default namespace emit
 ```
 
 ### String literals
@@ -286,13 +286,19 @@ output(sum(3,5));
 ## Lambda expression
 `lambda (pamams) begin ... end`
 
+### Default parameters `param=defaltValue`
+```sand
+func total(a, b=2)
+begin
+    return a + b;
+end
+output(total(1));//output:3
+```
+
 ### Variadic parameters `...rest`
 `...` marks variadic capture. Remaining arguments are collected into an array. Variadic parameter **must appear last** in parameter list.
 ```sand
 func total(a, b, ...rest)
-begin
-    return a + b;
-end
 ```
 
 Argument count mismatch raises runtime error. Functions create a local scope; variables resolve locally first then propagate to parent scope.
@@ -367,6 +373,11 @@ begin
     end
 end
 ```
+
+### Signals and Slots
+`(object >> func);`:connect signals and slots
+`(object !> func);`:disconnect signals and slots
+`emit object;`:launch signal
 
 ## 9 Built‑in Functions
 | Function | Description |
@@ -444,110 +455,7 @@ call:
 `namespace.member`
 
 ## 12 Full BNF Grammar
-```ebnf
-program        ::= { stmt } ;
-
-stmt           ::= if_stmt
-                 | while_stmt
-                 | for_in_stmt
-                 | func_def_stmt
-                 | class_def_stmt
-                 | import_stmt
-                 | return_stmt
-                 | break_stmt
-                 | continue_stmt
-                 | print_stmt
-                 | input_stmt
-                 | assign_stmt
-                 | compound_assign_stmt
-                 | incdec_stmt
-                 | index_assign_stmt
-                 | member_assign_stmt
-                 | switch_stmt
-                 | namespace_stmt
-                 | expr_stmt ;
-
-namespace_stmt ::= "namespace" IDENT "begin" { stmt } "end" ;
-if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
-switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
-switch_branch  ::= case_branch
-                 | default_branch ;
-case_branch    ::= "case" case_pattern [ guard_clause ] ":" stmt ;
-default_branch ::= "default" [ guard_clause? ] ":" stmt ;
-guard_clause   ::= "if" expr ;
-case_pattern   ::= pattern_or ;
-pattern_or     ::= pattern_and { ("or" | "||") pattern_and } ;
-pattern_and    ::= primary { ("and" | "&&") primary } ;
-while_stmt     ::= "while" "(" expr ")" block ;
-for_in_stmt    ::= "for" IDENT "in" expr block ;
-
-func_def_stmt  ::= "func" IDENT "(" param_list ")" block ;
-param_list     ::= [ param ( "," param )* ] ;
-param          ::= IDENT | "..." IDENT ;
-
-class_def_stmt ::= "class" IDENT [ ":" IDENT ] "begin" { class_member } "end" ;
-class_member   ::= [ "static" ] "func" IDENT "(" param_list ")" block ;
-
-import_stmt    ::= "from" STR "import" ";" ;
-return_stmt    ::= "return" expr ";" ;
-break_stmt     ::= "break" ";" ;
-continue_stmt  ::= "continue" ";" ;
-print_stmt     ::= "output" "(" expr ")" ";" ;
-input_stmt     ::= "input" "(" ")" ";" ;
-
-assign_stmt        ::= IDENT "=" expr ";" ;
-compound_assign_stmt ::= lvalue_compound op_compound expr ";" ;
-incdec_stmt        ::= lvalue_incdec ( "++" | "--" ) ";" ;
-index_assign_stmt  ::= IDENT "[" expr "]" "=" expr ";" ;
-member_assign_stmt ::= primary "." IDENT "=" expr ";" ;
-
-expr_stmt      ::= expr ";" ;
-
-block          ::= "begin" { stmt } "end" ;
-
-(* Expression, precedence: low -> high *)
-expr           ::= logic_or ;
-logic_or       ::= logic_and { "||"|"or" logic_and } ;
-logic_and      ::= compare { "&&"|"and" compare } ;
-compare        ::= add { ( "==" | "!=" | "<" | ">" | "<=" | ">=" ) add } ;
-add            ::= mul { ( "+" | "-" ) mul } ;
-mul            ::= unary { ( "*" | "/" ) unary } ;
-unary          ::= ( "-" | "!"|"not" ) unary | primary ;
-
-primary        ::= NUM
-                 | STR
-                 | "(" expr ")"
-                 | array_lit
-                 | dict_lit
-                 | range_call
-                 | lambda_expr
-                 | call_or_index ;
-lambda_expr    ::= "lambda" "(" param_list ")" block ;
-array_lit      ::= "[" [ expr ( "," expr )* ] "]" ;
-dict_lit       ::= "{" [ expr ":" expr ( "," expr ":" expr )* ] "}" ;
-range_call     ::= "range" "(" expr "," expr [ "," expr ] ")" ;
-
-call_or_index  ::= atom { postfix } ;
-atom           ::= IDENT | "new" IDENT "(" [ expr ( "," expr )* ] ")" | "super" ;
-postfix        ::= "(" [ expr ( "," expr )* ] ")"       (* call *)
-                 | "[" expr "]"                        (* index *)
-                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ; (* member / member-call *)
-
-(* Lexer token rules *)
-IDENT          ::= ( letter | "_" ) { letter | digit | "_" | non_ascii } ;
-NUM            ::= digit+ [ "." digit+ ] ;
-STR            ::= '"' { str_char } '"' ;
-str_char       ::= ( any except '"' ) | escape_seq ;
-escape_seq     ::= "\\" ( "n" | "\\" | '"' | any ) ;
-
-letter         ::= "a"..."z" | "A"..."Z" ;
-digit          ::= "0"..."9" ;
-non_ascii      ::= #x80 ... #xFFFF ;
-
-(* Keywords: if,else,while,for,in,func,return,break,continue,output,input,range,from,import,class,static,new,super,begin,end,and,or,not *)
-(* Operators: ++,--,+=,-=,*=,/=,+,-,*,/,==,!=,<,>,<=,>=,&&,||,!,=,.,... *)
-(* Punctuation: ( ) [ ] { } , : ; *)
-```
+Please look at sourse.
 
 ## 13 Code Examples
 ### Factorial function
@@ -621,7 +529,7 @@ outputLine(d["a"]);
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
 汉语版：
 # SandScript（Sand）语言参考文档
-> 版本：**2.2.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
+> 版本：**2.3.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
 SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入、命名空间。
 
 ## 目录
@@ -677,7 +585,7 @@ output(123); // 行尾注释
 ### 关键字
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end switch lambda case default namespace
+output input range from import class static new super begin end switch lambda case default namespace emit
 ```
 
 ### 字符串字面量
@@ -899,13 +807,19 @@ output(sum(3,5));
 ### Lambda表达式
 `lambda (pamams) begin ... end`
 
-### 可变参数 `...rest`
-`...`标记可变参数，剩余全部参数收集为数组给到rest变量。可变参数必须写在参数列表**最后一位**。
+### 默认参数
 ```sand
-func total(a, b, ...rest)
+func total(a, b=2)
 begin
     return a + b;
 end
+output(total(1));//output:3
+```
+
+### 可变参数 `...rest`
+`...`标记可变参数，剩余全部参数收集为数组给到rest变量。可变参数必须写在参数列表**最后一位**。
+```sand
+func total(a, b, ...rest)\
 ```
 
 > 参数数量不匹配会报运行时错误。函数内部拥有独立局部作用域；变量先找局部，再向外找父scope。
@@ -980,6 +894,11 @@ begin
 end
 ```
 
+### 信号槽语法
+`(object >> func);`:连接信号与槽
+`(object !> func);`:断开信号与槽
+`emit object;`:发射信号
+
 ## 9 内置函数
 |函数|说明|
 |---|---|
@@ -1053,110 +972,7 @@ end
 `namspace.member`
 
 ## 12 完整BNF语法
-```ebnf
-program        ::= { stmt } ;
-
-stmt           ::= if_stmt
-                 | while_stmt
-                 | for_in_stmt
-                 | func_def_stmt
-                 | class_def_stmt
-                 | import_stmt
-                 | return_stmt
-                 | break_stmt
-                 | continue_stmt
-                 | print_stmt
-                 | input_stmt
-                 | assign_stmt
-                 | compound_assign_stmt
-                 | incdec_stmt
-                 | index_assign_stmt
-                 | member_assign_stmt
-                 | switch_stmt
-                 | namespace_stmt
-                 | expr_stmt ;
-
-namespace_stmt ::= "namespace" IDENT "begin" { stmt } "end" ;
-if_stmt        ::= "if" "(" expr ")" block [ "else" if_stmt|block ] ;
-switch_stmt    ::= "switch" "(" expr ")" "begin" { switch_branch } "end" ;
-switch_branch  ::= case_branch
-                 | default_branch ;
-case_branch    ::= "case" case_pattern [ guard_clause ] ":" stmt ;
-default_branch ::= "default" [ guard_clause? ] ":" stmt ;
-guard_clause   ::= "if" expr ;
-case_pattern   ::= pattern_or ;
-pattern_or     ::= pattern_and { ("or" | "||") pattern_and } ;
-pattern_and    ::= primary { ("and" | "&&") primary } ;
-while_stmt     ::= "while" "(" expr ")" block ;
-for_in_stmt    ::= "for" IDENT "in" expr block ;
-
-func_def_stmt  ::= "func" IDENT "(" param_list ")" block ;
-param_list     ::= [ param ( "," param )* ] ;
-param          ::= IDENT | "..." IDENT ;
-
-class_def_stmt ::= "class" IDENT [ ":" IDENT ] "begin" { class_member } "end" ;
-class_member   ::= [ "static" ] "func" IDENT "(" param_list ")" block ;
-
-import_stmt    ::= "from" STR "import" ";" ;
-return_stmt    ::= "return" expr ";" ;
-break_stmt     ::= "break" ";" ;
-continue_stmt  ::= "continue" ";" ;
-print_stmt     ::= "output" "(" expr ")" ";" ;
-input_stmt     ::= "input" "(" ")" ";" ;
-
-assign_stmt        ::= IDENT "=" expr ";" ;
-compound_assign_stmt ::= lvalue_compound op_compound expr ";" ;
-incdec_stmt        ::= lvalue_incdec ( "++" | "--" ) ";" ;
-index_assign_stmt  ::= IDENT "[" expr "]" "=" expr ";" ;
-member_assign_stmt ::= primary "." IDENT "=" expr ";" ;
-
-expr_stmt      ::= expr ";" ;
-
-block          ::= "begin" { stmt } "end" ;
-
-(* Expression, precedence: low -> high *)
-expr           ::= logic_or ;
-logic_or       ::= logic_and { "||"|"or" logic_and } ;
-logic_and      ::= compare { "&&"|"and" compare } ;
-compare        ::= add { ( "==" | "!=" | "<" | ">" | "<=" | ">=" ) add } ;
-add            ::= mul { ( "+" | "-" ) mul } ;
-mul            ::= unary { ( "*" | "/" ) unary } ;
-unary          ::= ( "-" | "!"|"not" ) unary | primary ;
-
-primary        ::= NUM
-                 | STR
-                 | "(" expr ")"
-                 | array_lit
-                 | dict_lit
-                 | range_call
-                 | lambda_expr
-                 | call_or_index ;
-lambda_expr    ::= "lambda" "(" param_list ")" block ;
-array_lit      ::= "[" [ expr ( "," expr )* ] "]" ;
-dict_lit       ::= "{" [ expr ":" expr ( "," expr ":" expr )* ] "}" ;
-range_call     ::= "range" "(" expr "," expr [ "," expr ] ")" ;
-
-call_or_index  ::= atom { postfix } ;
-atom           ::= IDENT | "new" IDENT "(" [ expr ( "," expr )* ] ")" | "super" ;
-postfix        ::= "(" [ expr ( "," expr )* ] ")"       (* call *)
-                 | "[" expr "]"                        (* index *)
-                 | "." IDENT [ "(" [ expr ( "," expr )* ] ")" ] ; (* member / member-call *)
-
-(* Lexer token rules *)
-IDENT          ::= ( letter | "_" ) { letter | digit | "_" | non_ascii } ;
-NUM            ::= digit+ [ "." digit+ ] ;
-STR            ::= '"' { str_char } '"' ;
-str_char       ::= ( any except '"' ) | escape_seq ;
-escape_seq     ::= "\\" ( "n" | "\\" | '"' | any ) ;
-
-letter         ::= "a"..."z" | "A"..."Z" ;
-digit          ::= "0"..."9" ;
-non_ascii      ::= #x80 ... #xFFFF ;
-
-(* Keywords: if,else,while,for,in,func,return,break,continue,output,input,range,from,import,class,static,new,super,begin,end,and,or,not *)
-(* Operators: ++,--,+=,-=,*=,/=,+,-,*,/,==,!=,<,>,<=,>=,&&,||,!,=,.,... *)
-(* Punctuation: ( ) [ ] { } , : ; *)
-```
+看源码
 
 ## 13 常见示例代码
 ### 示例1：阶乘函数
