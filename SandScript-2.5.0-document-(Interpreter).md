@@ -1,7 +1,7 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sand) Language Reference Documentation
-> Version: **2.3.beta** | Interpreter executable: `Sandi` | Source file extension: `.sand`
+> Version: **2.5.0** | Interpreter executable: `Sandi` | Source file extension: `.sand`
 SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
 
 ## Table of Contents
@@ -394,6 +394,8 @@ end
 | `args()` | CLI argumment (string array) |
 | `len(arrayOrString)` | length |
 | `conc(arr,valOrArr)` | Concat array |
+| `setOutputColor(str)` | Set color of console:Red, Blue, Green, Yellow, Cyan, White, Reset(default), Magenta, BrightRed, BrightGreen|
+| `system(str)` | Run Command |
 
 > There are an easter egg function, you can look at the sourse.
 
@@ -529,7 +531,7 @@ outputLine(d["a"]);
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
 汉语版：
 # SandScript（Sand）语言参考文档
-> 版本：**2.3.beta**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
+> 版本：**2.5.0**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
 SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入、命名空间。
 
 ## 目录
@@ -914,6 +916,8 @@ end
 |`args()`|命令行参数|
 | `len(arrayOrString)` | 序列长度 |
 | `conc(arr,valOrArr)` | 拼接数组 |
+| `setOutputColor(str)` | 设置控制台颜色:Red, Blue, Green, Yellow, Cyan, White, Reset(default), Magenta, BrightRed, BrightGreen|
+| `system(str)` | 系统命令 |
 
 > 有一个彩蛋函数，去看源代码吧！
 
