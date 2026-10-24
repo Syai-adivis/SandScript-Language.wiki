@@ -1,7 +1,7 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sand) Language Reference Documentation
-> Version: **2.5.0** | Interpreter executable: `Sandi` | Source file extension: `.sand`
+> Version: **2.6.0** | Interpreter executable: `Sandi` | Source file extension: `.sand`
 SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
 
 ## Table of Contents
@@ -96,7 +96,7 @@ Code blocks are wrapped with `begin ... end`. **Curly braces `{}` are only for d
 | `OBJECT` | Class instance object | `new A()` |
 | `NIL` | Null value; default return for void operations | |
 
-> Boolean semantics: **there are no dedicated boolean types**. Number `0` means false; any non‑zero number means true.
+> Boolean semantics: **there are no dedicated boolean types**. `true = 1`/`false = 0`.
 
 ## 4 Operators & Precedence (low → high)
 | Precedence | Operators | Description |
@@ -521,7 +521,7 @@ outputLine(d["a"]);
 ## 14 Runtime Notes & Pitfalls
 1. Code blocks must use `begin ... end`. Curly braces `{}` are only for dictionary literals.
 2. Semicolon `;` terminates every statement including bare‑expression statements.
-3. No `true` / `false` literals; use numeric `0` for false and non‑zero for true.
+3. `true = 1` / `false = 0`.
 4. Dictionary keys **cannot be array or object values**, this triggers runtime error.
 5. `super` is only valid inside instance methods; forbidden in static methods and global scope.
 6. Objects use reference semantics: assigning object variables copies the reference, not the instance. Multiple variables may point to one same object.
@@ -531,7 +531,7 @@ outputLine(d["a"]);
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
 汉语版：
 # SandScript（Sand）语言参考文档
-> 版本：**2.5.0**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
+> 版本：**2.6.0**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
 SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入、命名空间。
 
 ## 目录
@@ -623,7 +623,7 @@ s = "hello\nworld";
 |`OBJECT`|类实例对象|`new A()`|
 |`NIL`|空值，函数无返回默认nil| |
 
-> 布尔：**没有单独bool类型；用数字`0`代表假，非0代表真**。
+> 布尔：**没有单独bool类型；用数字`0`代表假，非0代表真，`true = 1`/`false = 0`**。
 
 ## 4 运算符与优先级（低→高）
 |优先级|运算符|说明|
@@ -1040,7 +1040,7 @@ outputLine(d["a"]);
 ## 14 运行时注意事项
 1. **块必须使用`begin end`，不要使用`{}`**；大括号仅用于字典字面量。
 2. 语句末尾分号`;`不可省略，表达式语句也需要分号。
-3. 布尔没有true/false字面量，`0`假，非0数字为真。
+3. 布尔true/false字面量为`1`/`0`，`0`假，非0数字为真。
 4. 字典key**不能是数组/对象**，会报运行时错误。
 5. `super`只能在实例方法内部，不能在静态方法、全局作用域使用。
 6. 对象是引用语义；赋值对象变量不会拷贝对象，多个变量指向同一个实例。
