@@ -1,39 +1,24 @@
 Welcome to the SandScript-Language wiki!
 > 后有汉语版
 # SandScript (Sand) Language Reference Documentation
-> Version: **2.6.0** | Interpreter executable: `Sandi` | Source file extension: `.sand`
-SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation and module importing.
-
-## Table of Contents
-1. [Getting Started](#1-getting-started)
-2. [Lexical Basics](#2-lexical-basics)
-3. [Data Types](#3-data-types)
-4. [Operators & Precedence](#4-operators--precedence)
-5. [Statements](#5-statements)
-6. [Expressions](#6-expressions)
-7. [Functions](#7-functions)
-8. [Object‑Oriented Classes](#8-object‑oriented-classes)
-9. [Built‑in Functions](#9-built-in-functions)
-10. [Preprocessor Directives](#10-preprocessor-directives)
-11. [Full BNF Grammar](#11-full-bnf-grammar)
-12. [Code Examples](#12-code-examples)
-13. [Runtime Notes & Pitfalls](#13-runtime-notes--pitfalls)
-
+> Version: **2.7.0** | Interpreter executable: `CSandi/QSandi` | Source file extension: `.sand`
+SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation.
+>CSandi is "Core SandScript interpreter" ,dosen't have widget.
 ## 1 Getting Started
 ### Command‑line usage
 ```bash
 # Run a script [and set biggest divide presition,default presition is 50]
-Sandi [--set_BD_DEV_PRECITION 50] test.sand
+QSandi [--set_BD_DEV_PRECITION 50] test.sand
 
 # Show grammar help
-Sandi --help
+QSandi --help
 
 # Show interpreter version
-Sandi --version
+QSandi --version
 
 # Show license information
-Sandi --copyright
-Sandi --copyright-apache
+QSandi --copyright
+QSandi --copyright-apache
 ```
 
 ### Minimal example `hello.sand`
@@ -42,7 +27,7 @@ outputLine("Hello SandScript!");
 ```
 Run:
 ```bash
-Sandi hello.sand
+CSandi hello.sand
 ```
 
 ## 2 Lexical Basics
@@ -60,7 +45,7 @@ output(123); // trailing comment
 ### Keywords
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end lambda switch case default namespace emit
+output input range from import class static new super begin end lambda switch case default namespace emit widget property
 ```
 
 ### String literals
@@ -518,7 +503,16 @@ d = {"a":100, "b":200};
 outputLine(d["a"]);
 ```
 
-## 14 Runtime Notes & Pitfalls
+## 14 Widget Declaration
+>QWidget-based
+```sand
+widget Identifier begin
+    property Identifier = value;
+    //widgets or properties
+end
+```
+
+## 15 Runtime Notes & Pitfalls
 1. Code blocks must use `begin ... end`. Curly braces `{}` are only for dictionary literals.
 2. Semicolon `;` terminates every statement including bare‑expression statements.
 3. `true = 1` / `false = 0`.
@@ -529,48 +523,36 @@ outputLine(d["a"]);
 8. Division‑by‑zero throws runtime exception.
 9. `#define` performs raw text substitution; be careful with operator precedence and whitespace in macro bodies.
 10. `for‑in` iterates arrays only. Modifying the loop variable inside the body writes‑back to original array elements.
-汉语版：
-# SandScript（Sand）语言参考文档
-> 版本：**2.6.0**｜解释器程序名：`Sandi`｜源码后缀：`.sand`
-SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、模块导入、命名空间。
+---
+#汉语版：
 
-## 目录
-1. [快速开始](#1-快速开始)
-2. [词法基础](#2-词法基础)
-3. [数据类型](#3-数据类型)
-4. [运算符与优先级](#4-运算符与优先级)
-5. [语句语法](#5-语句语法)
-6. [表达式](#6-表达式)
-7. [函数](#7-函数)
-8. [面向对象 Class](#8-面向对象-class)
-9. [内置函数](#9-内置函数)
-10. [预处理器指令](#10-预处理器指令)
-11. [完整BNF语法](#11-完整bnf语法)
-12. [常见示例代码](#12-常见示例代码)
-13. [运行时注意事项](#13-运行时注意事项)
+# SandScript（Sand）语言参考文档
+> 版本：**2.7.0**｜解释器程序名：`CSandi/QSandi`｜源码后缀：`.sand`
+SandScript是一门C++实现的动态解释型脚本语言，支持大数高精度运算、数组、字典、函数、面向对象类与继承、预处理器宏、条件编译、命名空间。
+>CSandi的意思是"Core SandScript interpreter"（核心SandScript解释器），不含控件GUI
 
 ## 1 快速开始
 ### 运行命令行
 ```bash
 # 执行脚本[，设置除法商最大小数位数，默认50]
-Sandi [set_BD_DIV_PRESITION 50 ]test.sand
+QSandi [set_BD_DIV_PRESITION 50 ]test.sand
 
 # 查看帮助语法
-Sandi --help
+QSandi --help
 
 # 版本
-Sandi --version
+QSandi --version
 
 # 版权
-Sandi --copyright
-Sandi --copyright-apache
+QSandi --copyright
+QSandi --copyright-apache
 ```
 
 ### hello.sand
 ```sand
 outputLine("Hello SandScript!");
 ```
-运行：`Sandi hello.sand`
+运行：`CSandi hello.sand`
 
 ## 2 词法基础
 ### 注释
@@ -587,7 +569,7 @@ output(123); // 行尾注释
 ### 关键字
 ```
 if else while for in func return break continue
-output input range from import class static new super begin end switch lambda case default namespace emit
+output input range from import class static new super begin end switch lambda case default namespace emit widget property
 ```
 
 ### 字符串字面量
@@ -1037,7 +1019,16 @@ d = {"a":100, "b":200};
 outputLine(d["a"]);
 ```
 
-## 14 运行时注意事项
+## 14 控件声明
+>基于QWidget
+```sand
+widget Identifier begin
+    property Identifier = value;
+    //widgets or properties
+end
+```
+
+## 15 运行时注意事项
 1. **块必须使用`begin end`，不要使用`{}`**；大括号仅用于字典字面量。
 2. 语句末尾分号`;`不可省略，表达式语句也需要分号。
 3. 布尔true/false字面量为`1`/`0`，`0`假，非0数字为真。
