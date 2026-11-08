@@ -1,7 +1,7 @@
 Welcome to the SandScript-Language wiki!
 
 # SandScript (Sand) Language Reference Documentation
-> Version: **2.7.0** | Interpreter executable: `CSandi/QSandi` | Source file extension: `.sand`
+> Version: **2.8.0** | Interpreter executable: `CSandi/QSandi` | Source file extension: `.sand`
 SandScript is a dynamically‑typed interpreted scripting language implemented in C++. It supports arbitrary‑precision decimal arithmetic, arrays, dictionaries, functions, namespaces, object‑oriented classes with inheritance, preprocessor macros, conditional compilation.
 >CSandi is "Core SandScript interpreter" ,dosen't have widget.
 ## 1 Getting Started
