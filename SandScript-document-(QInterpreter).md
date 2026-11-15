@@ -53,22 +53,22 @@ enabled = true   // 等同于 1 / equivalent to 1
 
 ### 控件声明与嵌套 / Declaring and Nesting Widgets
 
-基本形式是 `widget 控件类型 { ... }`。嵌套的 widget 会成为父控件的子控件。常见属性通过 `property 名称 = 表达式;` 设置。
+基本形式是 `widget 控件类型 代码块`。嵌套的 widget 会成为父控件的子控件。常见属性通过 `property 名称 = 表达式;` 设置。
 
-The basic form is `widget Type begin ... end`. Nested widgets become children of their parent. Common properties are set with `property name = expression;`.
+The basic form is `widget Type block`. Nested widgets become children of their parent. Common properties are set with `property name = expression;`.
 
 ```sand
 widget Window {
-    property Ident = window;
-    property title = "Hello World!";
-    property width = 640;
-    property height = 400;
+    property Ident = window
+    property title = "Hello World!"
+    property width = 640
+    property height = 400
 
     widget Label {
-        property Ident = greeting;
-        property x = window.width / 2;
-        property y = window.height / 2;
-        property text = "Hello World!";
+        property Ident = greeting
+        property x = window.width / 2
+        property y = window.height / 2
+        property text = "Hello World!"
     }
 }
 ```
@@ -146,9 +146,9 @@ Some widgets also have type-specific properties, for example:
 
 ### Qt 槽 / Qt Slots
 
-在控件声明内部用 `slot 信号名 >> funcname` 连接 Qt 信号。回调中的 `self` 指向发送该信号的控件。当前 Qt 回调不向 lambda 传递 Qt 信号参数。
+在控件声明内部用 `slot 信号名 >> funcnameOrLambda` 连接 Qt 信号。回调中的 `self` 指向发送该信号的控件。当前 Qt 回调不向 lambda 传递 Qt 信号参数。
 
-Use `slot signalName >> funcname` inside a widget declaration to connect a Qt signal. In the callback, `self` refers to the widget that emitted the signal. Qt signal arguments are not passed to the lambda by the current callback implementation.
+Use `slot signalName >> funcnameOrLambda` inside a widget declaration to connect a Qt signal. In the callback, `self` refers to the widget that emitted the signal. Qt signal arguments are not passed to the lambda by the current callback implementation.
 
 常见支持信号包括：
 
@@ -213,12 +213,12 @@ A selective import executes the module and then binds the requested top-level na
 ### 声明与调用 / Declaration and Invocation
 
 ```sand
-worker func calculate(n) begin
-    sleep(100);
-    return n * n;
-end
+worker func calculate(n) {
+    sleep(100)
+    return n * n
+}
 
-task = calculate(12);
+task = calculate(12)
 ```
 
 调用 `worker` 函数会启动异步任务并返回任务句柄。`worker` 函数支持普通函数使用的参数形式，包括默认参数和 `...rest`。
@@ -228,11 +228,11 @@ Calling a `worker` function starts an asynchronous task and returns a task handl
 ### 检查完成与等待结果 / Checking Completion and Waiting for Results
 
 ```sand
-if (worker_done(task)) begin
-    outputLine(wait(task));
-end
+if (worker_done(task)) {
+    outputLine(wait(task))
+}
 
-result = wait(task);
+result = wait(task)
 ```
 
 - `worker_done(task)`：任务完成时返回数值 `1`，否则返回 `0`。
@@ -262,18 +262,18 @@ Assignments support `=`, `+=`, `-=`, `*=`, and `/=`; simple variables also suppo
 ### 数组、字典和范围 / Arrays, Dictionaries, and Ranges
 
 ```sand
-values = [10, 20, 30];
-person = {name: "Ada", age: 30};
-first = values[0];
+values = [10, 20, 30]
+person = {name: "Ada", age: 30}
+first = values[0]
 
-for (n in 1 ... 5) begin
-    outputLine(n);
-end
+for (n in 1 ... 5) {
+    outputLine(n)
+}
 ```
 
-`...` 创建惰性范围，结束值不包含在范围内。也可以使用 `range(start, end)` 或 `range(start, end, step)`。范围可以与数组一样用于 `for` 遍历。
+`x...y` 创建惰性范围，结束值不包含在范围内。也可以使用 `range(start, end)` 或 `range(start, end, step)`。范围可以与数组一样用于 `for` 遍历。
 
-`...` creates a lazy range whose end value is exclusive. You can also use `range(start, end)` or `range(start, end, step)`. Ranges can be iterated with `for`, like arrays.
+`x...y` creates a lazy range whose end value is exclusive. You can also use `range(start, end)` or `range(start, end, step)`. Ranges can be iterated with `for`, like arrays.
 
 ---
 
@@ -282,19 +282,19 @@ end
 ### 条件与循环 / Conditionals and Loops
 
 ```sand
-if (score >= 60) begin
-    outputLine("pass");
-end else begin
-    outputLine("retry");
-end
+if (score >= 60) {
+    outputLine("pass")
+} else {
+    outputLine("retry")
+}
 
-while (count < 3) begin
+while (count < 3) {
     count++;
-end
+}
 
-for (item in values) begin
-    outputLine(item);
-end
+for (item in values) {
+    outputLine(item)
+}
 ```
 
 `if` 和 `while` 条件写在圆括号中。`for` 使用 `for (名称 in 可迭代值)` 的形式。循环体内可使用 `break` 和 `continue`。
@@ -304,14 +304,14 @@ Write `if` and `while` conditions in parentheses. A `for` loop uses `for (name i
 ### `switch` / Switch Statements
 
 ```sand
-switch (code) begin
+switch (code) {
     case 1:
-        outputLine("one");
+        outputLine("one")
     case 2 if (ready):
-        outputLine("two and ready");
+        outputLine("two and ready")
     default:
-        outputLine("other");
-end
+        outputLine("other")
+}
 ```
 
 `switch` 支持 `case`、`default` 和可选的 `if` guard。每个分支后写一条语句；若需要多条语句，可用块包起来。
@@ -321,12 +321,12 @@ end
 ### 函数与返回值 / Functions and Return Values
 
 ```sand
-func greet(name, prefix = "Hello", ...extras) begin
-    outputLine(prefix + " " + name);
-    return name;
-end
+func greet(name, prefix = "Hello", ...extras) {
+    outputLine(prefix + " " + name)
+    return name
+}
 
-value = greet("Ada");
+value = greet("Ada")
 ```
 
 参数可有默认值；`...名称` 收集剩余参数。`return` 返回表达式的值。函数调用使用 `name(arguments)`。
@@ -338,9 +338,9 @@ Lambda 使用 `lambda (参数) begin ... end`：
 A lambda uses `lambda (parameters) begin ... end`:
 
 ```sand
-callback = lambda (value) begin
+callback = lambda (value) {
     outputLine(value);
-end
+}
 ```
 
 ---
@@ -350,22 +350,22 @@ end
 ### 类与对象 / Classes and Objects
 
 ```sand
-class Counter begin
-    func init(start = 0) begin
-        self.value = start;
-    end
+class Counter {
+    func init(start = 0) {
+        self.value = start
+    }
 
-    func increment() begin
-        self.value += 1;
-    end
+    func increment() {
+        self.value += 1
+    }
 
-    static func zero() begin
-        return 0;
-    end
-end
+    static func zero() {
+        return 0
+    }
+}
 
-counter = new Counter(5);
-counter.increment();
+counter = new Counter(5)
+counter.increment()
 ```
 
 使用 `class 名称` 定义类，`new 类名(参数)` 创建对象。实例方法会隐式接收 `self`；构造初始化方法名为 `init`。类可继承其他类，例如 `class Child: Parent begin ... end`。静态方法用 `static func` 声明。
