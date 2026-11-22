@@ -557,7 +557,9 @@ from "math_helpers.sand" import
 只导入指定顶层名称 / Import selected top-level names:
 
 ```sand
-from "math_helpers.sand" import { square, PI }
+from "math_helpers.sand" import {
+    square, PI
+}
 
 // The equivalent begin/end form:
 from "math_helpers.sand" import begin
