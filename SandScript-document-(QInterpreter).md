@@ -1,4 +1,4 @@
-Welcome to the SandScript-Language wiki!
+_**Welcome to the SandScript-Language wiki!**_
 
 # SandScript 3.1.1 语法手册 / Syntax Guide
 
