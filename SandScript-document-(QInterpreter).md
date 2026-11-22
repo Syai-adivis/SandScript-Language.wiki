@@ -364,7 +364,7 @@ Set properties with `property name = value`. A registered widget can be read wit
 
 | 属性 / Property | 类型与用途 / Type and use |
 |---|---|
-| `x`, `y`, `width`, `height` | 数值；位置和尺寸。`weith` 是读取宽度时接受的兼容拼写。/ Numbers; position and size. `weith` is also accepted as a compatibility spelling when reading width. |
+| `x`, `y`, `width`, `height` | 数值；位置和尺寸。/ Numbers; position and size.|
 | `title` | 字符串；窗口标题，`GroupBox` 标题。/ String; window title or `GroupBox` title. |
 | `text` | 字符串；标签、按钮、文本框等显示文字。/ String; text for labels, buttons, text inputs, and related controls. |
 | `visible` 或 `isShow` | 数值 `0/1`；显示或隐藏。/ Number `0/1`; show or hide. |
