@@ -567,9 +567,6 @@ from "math_helpers.sand" import begin
 end
 ```
 
-## 8. HTTP请求/HTTP requests
-函数`httpGet(url)` 与 `httpPost(url, body)`同步式发起HTTP请求并以字符串形式返回请求体，超时时长为30秒，不合法的URL将产生错误/The built-in `httpGet(url)` and `httpPost(url, body)` functions make synchronous HTTP/HTTPS requests and return the response body as a string. httpPost sends its body as UTF-8 text. Requests time out after 30 seconds; invalid URLs and network or HTTP errors are reported as runtime errors.
-
 规则与语义 / Rules and behavior:
 
 - 文件名必须是字符串字面量。/ The filename must be a string literal.
@@ -699,7 +696,10 @@ unload_plugin(plugin)
 - 插件调用依赖平台动态库并要求导出 `sand_plugin_call`；参数/结果按字符串传递。/ Plugin calls use a platform dynamic library exporting `sand_plugin_call`; arguments and results are strings.
 - `system(command)` 将字符串交给操作系统执行；请只对可信输入使用。/ `system(command)` passes a string to the operating system; use only with trusted input.
 
-## 10. 紧凑语法总览 / Compact grammar overview
+## 10. HTTP请求/HTTP requests
+函数`httpGet(url)` 与 `httpPost(url, body)`同步式发起HTTP请求并以字符串形式返回请求体，超时时长为30秒，不合法的URL将产生错误/The built-in `httpGet(url)` and `httpPost(url, body)` functions make synchronous HTTP/HTTPS requests and return the response body as a string. httpPost sends its body as UTF-8 text. Requests time out after 30 seconds; invalid URLs and network or HTTP errors are reported as runtime errors.
+
+## 11. 紧凑语法总览 / Compact grammar overview
 
 下列 EBNF 用于概览；具体细节以本手册各节和 3.1.0 解析器行为为准。`block` 可以使用 `begin/end` 或 `{}`。
 
@@ -774,7 +774,7 @@ lambda         ::= "lambda" "(" [parameters] ")" block
 new_object     ::= "new" IDENT "(" [arguments] ")"
 ```
 
-## 11. 3.1.0 实现提示 / 3.1.0 implementation notes
+## 12. 3.1.0 实现提示 / 3.1.0 implementation notes
 
 - GUI、对话框和 timer 能否使用取决于程序是否以 Qt Widgets 支持构建。/ Availability of GUI, dialogs, and timers depends on a Qt Widgets-enabled build.
 - 运行时 `from ... import` 与预处理器 `#include` 是不同机制；不要混用路径假设。/ Runtime `from ... import` and preprocessor `#include` are separate mechanisms; do not assume they resolve paths alike.
