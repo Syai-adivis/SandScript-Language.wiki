@@ -1,6 +1,6 @@
 _**Welcome to the SandScript-Language wiki!**_
 
-# SandScript 3.1.1 语法手册 / Syntax Guide
+# SandScript 3.1.2 语法手册 / Syntax Guide
 
 ## 1. 快速开始 / Quick start
 
