@@ -567,6 +567,9 @@ from "math_helpers.sand" import begin
 end
 ```
 
+## 8. HTTP请求/HTTP requests
+函数`httpGet(url)` 与 `httpPost(url, body)`同步式发起HTTP请求并以字符串形式返回请求体，超时时长为30秒，不合法的URL将产生错误/The built-in `httpGet(url)` and `httpPost(url, body)` functions make synchronous HTTP/HTTPS requests and return the response body as a string. httpPost sends its body as UTF-8 text. Requests time out after 30 seconds; invalid URLs and network or HTTP errors are reported as runtime errors.
+
 规则与语义 / Rules and behavior:
 
 - 文件名必须是字符串字面量。/ The filename must be a string literal.
