@@ -300,11 +300,6 @@ The GUI is declared with `widget` and implemented using Qt 6 Widgets. A top-leve
 //callback declarations/回调声明
 declare func set()
 
-//Callback implementions/回调实现
-func set() begin
-    caption.text = "Clicked"
-end
-
 //UI
 widget Window begin
     property title = "Counter"
@@ -329,9 +324,14 @@ widget Window begin
         slot clicked >> set
     end
 end
+
+//Callback implementions/回调实现
+func set() begin
+    caption.text = "Clicked"
+end
 ```
 
-语法形状 / Syntax shape:
+语法 / Syntax shape:
 
 ```text
 widget WidgetType block
@@ -352,7 +352,9 @@ slot signalName >> lambda (...) block
 
 The 3.1.0 runtime recognizes these names:
 
-`Window`, `Widget`, `Label`, `Button`, `TextBox`, `TextArea`, `CheckBox`, `RadioButton`, `ComboBox`, `Slider`, `ProgressBar`, `SpinBox`, `GroupBox`, `ListView`, `TableWidget`, `DateEdit`, `TabWidget`, `ScrollArea`, `Splitter`, `Frame`, `Dial`, `LCDNumber`, `Calendar`, `PlainText`, `TreeView`, `StackWidget`, `MenuBar`, `ToolBar`, `StatusBar`, `Image`, `Canvas`.
+`Window`, `Widget`, `Label`, `Button`, `TextBox`, `TextArea`, `CheckBox`, `RadioButton`, `ComboBox`, `Slider`, `ProgressBar`, `SpinBox`, `GroupBox`, `ListView`, `TableWidget`, `DateEdit`, `TabWidget`, `ScrollArea`, `Splitter`, `Frame`, `Dial`, `LCDNumber`, `Calendar`, `PlainText`, `TreeView`, `StackWidget`, `MenuBar`, `ToolBar`, `StatusBar`, `Image`, `Canvas`等。
+
+`Window`, `Widget`, `Label`, `Button`, `TextBox`, `TextArea`, `CheckBox`, `RadioButton`, `ComboBox`, `Slider`, `ProgressBar`, `SpinBox`, `GroupBox`, `ListView`, `TableWidget`, `DateEdit`, `TabWidget`, `ScrollArea`, `Splitter`, `Frame`, `Dial`, `LCDNumber`, `Calendar`, `PlainText`, `TreeView`, `StackWidget`, `MenuBar`, `ToolBar`, `StatusBar`, `Image`, `Canvas` and so on.
 
 其中 `Image` 使用标签控件承载图像；`Canvas` 是提供简单绘制属性的画布。/ `Image` is backed by a label widget; `Canvas` provides simple drawing properties.
 
