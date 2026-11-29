@@ -67,6 +67,7 @@ from "text_helpers.sand" import begin trim, split end
 
 A selective import first evaluates the module in a temporary module scope, then copies the listed top-level bindings into the current scope. Every name must exist at the module's top level after evaluation; a missing name raises a runtime error. Assignments from the imported module are not written directly into the global scope as they are with a whole-module import. The current syntax has no `as` aliases, wildcard import, or dotted module-path notation,please use namespace.
 
+### 2.3 命名空间/namepace
 ```sand
 namespace XXX block
 //Call
@@ -465,7 +466,41 @@ end
 
 The GUI and network examples require their respective Qt modules. HTTP requests are synchronous; avoid long-running requests in GUI callbacks because the interface may temporarily stop responding. `system`, file writes, and plugin calls can affect the host system or files. Use these interfaces only with trusted input, and never concatenate unvalidated text into a `system` command.
 
-## 7. 诊断与常见错误 / Diagnostics and common errors
+## 7. 面向对象/OOP
+语法/Syntax：
+```sand
+class Name[:BaseClassName] block
+```
+`block`内可以写字段、方法；构造方法名为`init`/You can write fields and methods in `block`;constructor's identifier is `init`.
+用`self`/`super`访问本对象与父类成员/Use `self`/`super` to access this object and base.
+
+## 8. 预处理器/preprocessor
+```sand
+//fieldname->__Classname__fieldname
+#private fieldname[,fieldname]*;
+//C-style text macro
+#define NAME
+//***
+//***
+//...
+#enddef
+//include
+#from path include file.sand
+//C-style constnant macro
+#inline varname = value
+
+#ifdef NAME
+[#elif
+][#else
+]#endif
+
+#ifndef NAME
+[#elif
+][#else
+]#endif
+```
+
+## 9. 诊断与常见错误 / Diagnostics and common errors
 
 - **导入文件找不到 / Import file not found:** 检查字符串路径相对于进程工作目录是否正确。
 - **选择性导入名称不存在 / Missing selective import:** 确认该名称是被导入文件产生的顶层绑定，而不是局部变量。
