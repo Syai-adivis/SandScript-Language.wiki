@@ -470,6 +470,7 @@ The GUI and network examples require their respective Qt modules. HTTP requests 
 语法/Syntax：
 ```sand
 class Name[:BaseClassName] block
+varname = Classname(params)
 ```
 `block`内可以写字段、方法；构造方法名为`init`/You can write fields and methods in `block`;constructor's identifier is `init`.
 用`self`/`super`访问本对象与父类成员/Use `self`/`super` to access this object and base.
