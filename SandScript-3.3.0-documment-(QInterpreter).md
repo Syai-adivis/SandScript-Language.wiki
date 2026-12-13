@@ -2,7 +2,6 @@
 
 > 本文提供简体中文和英文版本。 / This document is available in Simplified Chinese and English.
 
-> 本文依据 `G:\Programming Files\Sand` 中的词法分析器、语法解析器和测试示例编写。SandScript 仍在演进；遇到本文未列出的语法时，请以当前解释器实现为准。
 
 ## 1. 最小程序
 
@@ -326,8 +325,6 @@ outputLine("未启用")
 ---
 
 # English Version
-
-> This guide is based on the lexer, parser, and test examples in `G:\Programming Files\Sand`. SandScript is evolving; for syntax not covered here, consult the current interpreter implementation.
 
 ## 1. Minimal Program
 
